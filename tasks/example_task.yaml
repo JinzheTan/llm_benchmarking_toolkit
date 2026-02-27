@@ -1,0 +1,38 @@
+# Example custom task definition for lm-evaluation-harness
+#
+# Docs: https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/new_task_guide.md
+#
+# To use custom tasks, run lm-eval with --include_path:
+#   lm-eval run --config configs/eval_custom_template.yaml --include_path ./tasks/
+#
+# Or set include_path in your eval config YAML.
+
+task: example_qa
+dataset_path: json
+dataset_name: null
+# Point to a local JSONL file with your data:
+# dataset_kwargs:
+#   data_files:
+#     test: ./data/my_test_data.jsonl
+output_type: generate_until
+training_split: null
+validation_split: null
+test_split: test
+
+doc_to_text: "Question: {{question}}\nAnswer:"
+doc_to_target: "{{answer}}"
+
+generation_kwargs:
+  until:
+    - "\n"
+    - "Question:"
+  max_gen_toks: 256
+  temperature: 0
+
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+
+metadata:
+  version: 1.0

@@ -1,0 +1,3 @@
+lm_eval[api]
+litellm[proxy]
+python-dotenv

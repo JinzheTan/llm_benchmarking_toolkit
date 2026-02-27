@@ -1,0 +1,34 @@
+# Custom evaluation template
+#
+# Copy this file and modify it for your own evaluation needs.
+#
+# Usage:
+#   lm-eval run --config configs/my_eval.yaml
+#
+# Available model types for API evaluation:
+#   - local-chat-completions  : for /v1/chat/completions endpoints (generation tasks)
+#   - local-completions       : for /v1/completions endpoints (loglikelihood + generation)
+#
+# List available tasks:
+#   lm-eval ls tasks
+#   lm-eval ls tasks --search <keyword>
+
+model: local-chat-completions
+model_args:
+  model: gpt-4o                                          # model name in LiteLLM proxy
+  base_url: http://localhost:4000/v1/chat/completions     # LiteLLM proxy endpoint
+  num_concurrent: 10                                      # parallel requests
+  max_retries: 3
+  tokenizer_backend: null                                 # set to "huggingface" if using local-completions
+
+tasks:
+  - hellaswag                # replace with your tasks
+
+# num_fewshot: 0             # number of few-shot examples
+# limit: 100                 # limit samples per task (useful for debugging)
+# apply_chat_template: true  # apply chat template (for local-completions)
+# system_instruction: "You are a helpful assistant."
+# include_path: ./tasks/     # path to custom task YAML definitions
+
+log_samples: true
+output_path: ./results/custom/

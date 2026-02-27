@@ -1,0 +1,20 @@
+# Coding ability benchmarks
+#
+# Usage:
+#   lm-eval run --config configs/eval_coding.yaml
+#   lm-eval run --config configs/eval_coding.yaml --model_args model=claude-sonnet-4-20250514
+
+model: local-chat-completions
+model_args:
+  model: gpt-4o
+  base_url: http://localhost:4000/v1/chat/completions
+  num_concurrent: 5
+  max_retries: 3
+  tokenizer_backend: null
+
+tasks:
+  - humaneval
+
+num_fewshot: 0
+log_samples: true
+output_path: ./results/coding/

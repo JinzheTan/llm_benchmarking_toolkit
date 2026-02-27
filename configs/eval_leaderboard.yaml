@@ -1,0 +1,37 @@
+# Open LLM Leaderboard standard benchmarks
+#
+# NOTE: Many leaderboard tasks (MMLU, ARC, HellaSwag, Winogrande) rely on
+# loglikelihood-based evaluation, which is NOT supported by local-chat-completions.
+# Two options:
+#   1. Use local-completions with a model that supports the /v1/completions endpoint
+#   2. Use local-chat-completions with generate_until-compatible task variants
+#
+# This config uses local-chat-completions and focuses on generation-based tasks.
+# For loglikelihood tasks, see the comments below.
+#
+# Usage:
+#   lm-eval run --config configs/eval_leaderboard.yaml
+#   lm-eval run --config configs/eval_leaderboard.yaml --model_args model=claude-sonnet-4-20250514
+
+model: local-chat-completions
+model_args:
+  model: gpt-4o
+  base_url: http://localhost:4000/v1/chat/completions
+  num_concurrent: 10
+  max_retries: 3
+  tokenizer_backend: null
+
+tasks:
+  # Generation-based tasks (work with chat-completions)
+  - gsm8k
+  - truthfulqa_gen
+
+  # Loglikelihood tasks - uncomment if using local-completions model type
+  # - mmlu
+  # - hellaswag
+  # - arc_challenge
+  # - winogrande
+
+num_fewshot: 5
+log_samples: true
+output_path: ./results/leaderboard/
